@@ -1,0 +1,22 @@
+services:
+  pipeline_service:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      APP_HOST: ${APP_HOST:-0.0.0.0}
+      APP_PORT: ${APP_PORT:-8000}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      MODEL_DIR: ${MODEL_DIR:-/app/models}
+      SAMPLE_AUDIO_DIR: ${SAMPLE_AUDIO_DIR:-/app/data/sample_audio}
+      RESULTS_DIR: ${RESULTS_DIR:-/app/results}
+      SERVICE_URL: ${SERVICE_URL:-http://localhost:8000}
+      MAX_AUDIO_SECONDS: ${MAX_AUDIO_SECONDS:-10}
+      DEFAULT_SAMPLING_RATE: ${DEFAULT_SAMPLING_RATE:-16000}
+    volumes:
+      - ./results:/app/results
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
